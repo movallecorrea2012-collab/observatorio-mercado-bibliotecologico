@@ -176,6 +176,7 @@ h2::before { content: ""; display: inline-block; width: 10px; height: 10px; bord
   .kpi.hero b { font-size: 2.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+body.drag::after{display:none!important}
 </style>
 
 <div class="wrap">
@@ -185,7 +186,8 @@ h2::before { content: ""; display: inline-block; width: 10px; height: 10px; bord
       <p>Haz clic en cualquier barra, competencia o fila del mapa para filtrar. Todos los gráficos se recalculan con las ofertas que quedan.</p>
     </div>
     <div>
-      <button class="btn" id="pick" type="button">Cargar otra matriz</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none;display:inline-block;padding:8px 14px;font-size:.88rem">← Volver al inicio</a>
+      <button id="pick" type="button" hidden>Cargar otra matriz</button>
       <input id="file" type="file" accept=".xlsx,.xlsm,.xls" hidden>
     </div>
   </div>
@@ -689,7 +691,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   window.addEventListener('dragenter', function (e) { e.preventDefault(); dragN++; document.body.classList.add('drag'); });
   window.addEventListener('dragleave', function () { dragN = Math.max(0, dragN - 1); if (!dragN) document.body.classList.remove('drag'); });
   window.addEventListener('dragover', function (e) { e.preventDefault(); });
-  window.addEventListener('drop', function (e) { e.preventDefault(); dragN = 0; document.body.classList.remove('drag'); if (e.dataTransfer && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); return; dragN = 0; document.body.classList.remove('drag'); if (e.dataTransfer && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-rm]'); if (t) { toggle(t.getAttribute('data-rm'), t.getAttribute('data-val')); return; }

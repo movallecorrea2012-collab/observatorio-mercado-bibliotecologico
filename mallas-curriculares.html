@@ -156,6 +156,7 @@ table.cmp.eq td:first-child { white-space: normal; min-width: 11rem; }
   .hr { grid-template-columns: minmax(0, 42%) minmax(0, 1fr) 3.2rem; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+body.drag::after{display:none!important}
 </style>
 
 <div class="wrap">
@@ -165,7 +166,8 @@ table.cmp.eq td:first-child { white-space: normal; min-width: 11rem; }
       <p>Qué malla prepara mejor a cada perfil que busca el mercado, en qué es fuerte cada universidad y cómo se comparan entre sí. Basado en las competencias de las ofertas laborales y en las asignaturas de cada plan.</p>
     </div>
     <div>
-      <button class="btn" id="pick" type="button">Cargar otros archivos</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none;display:inline-block;padding:8px 14px;font-size:.88rem">← Volver al inicio</a>
+      <button id="pick" type="button" hidden>Cargar otros archivos</button>
       <input id="file" type="file" accept=".xlsx,.xlsm,.xls" multiple hidden>
     </div>
   </div>
@@ -798,7 +800,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   window.addEventListener('dragenter', function (e) { e.preventDefault(); dragN++; document.body.classList.add('drag'); });
   window.addEventListener('dragleave', function () { dragN = Math.max(0, dragN - 1); if (!dragN) document.body.classList.remove('drag'); });
   window.addEventListener('dragover', function (e) { e.preventDefault(); });
-  window.addEventListener('drop', function (e) { e.preventDefault(); dragN = 0; document.body.classList.remove('drag'); if (e.dataTransfer && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); return; dragN = 0; document.body.classList.remove('drag'); if (e.dataTransfer && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files); });
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-view]'); if (t) { S.view = t.getAttribute('data-view'); render(); return; }
     t = e.target.closest('[data-psel]'); if (t) { S.psel = t.getAttribute('data-psel'); render(); return; }
